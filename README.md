@@ -1,4 +1,4 @@
-# Inkkeep
+# RicInk
 
 Run npm ci and npm run dev. Open the local URL printed by Vite.
 
