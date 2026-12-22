@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RicInk • Signature Studio</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header><div class="row"><strong><b><i data-lucide="pen-tool"></i></b>RicInk</strong><span class="privacy"><i data-lucide="shield-check"></i>Stored on this device</span><button id="help"><i data-lucide="circle-help"></i>How it works</button></div></header>
+<header><div class="row"><strong><b><i data-lucide="pen-tool"></i></b>RicInk</strong><span class="privacy"><i data-lucide="shield-check"></i>Stored on this device</span><button id="theme" popovertarget="appearance"><i data-lucide="palette"></i>Theme</button><button id="help" aria-label="How it works"><i data-lucide="circle-help"></i><span>How it works</span></button></div></header>
+<aside id="appearance" popover aria-label="Appearance">
+<h3>Appearance</h3>
+<div class="modes"><button data-mode="light"><i data-lucide="sun"></i>Light</button><button data-mode="dark"><i data-lucide="moon"></i>Dark</button><button data-mode="system"><i data-lucide="monitor"></i>System</button></div>
+<div class="row"><h3>Accent color</h3><button id="mono">Monochrome</button></div>
+<div class="row" id="swatches"><label for="custom">Custom<input id="custom" type="color" value="#177764"></label></div>
+<p>Applies to the interface only.</p>
+</aside>
 <main>
 <h1>Signature studio</h1>
 <p>Turn your handwritten signature into a reusable, transparent PNG.</p>
@@ -20,7 +27,7 @@
 </div>
 <div class="preview"><div class="row"><h3><i data-lucide="scan-line"></i>Signature preview</h3><span id="badge">Example</span></div>
 <div id="paper">
-<svg id="sample" viewBox="0 0 410 190" fill="none" stroke="#211e31" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" role="img" aria-label="Sample handwriting">
+<svg id="sample" viewBox="0 0 410 190" fill="none" stroke="#171717" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" role="img" aria-label="Sample handwriting">
 <g transform="rotate(-7 205 95)">
 <path d="M39 72C49 39 160 12 145 40C129 68 40 191 21 146C10 114 134 88 174 77M43 50Q100 41 185 37" stroke-width="2.4"/>
 <path d="M142 37C123 63 65 151 33 155M125 88C115 78 93 111 106 108Q113 107 128 90Q109 121 143 93L152 84L138 106Q174 71 164 91L155 105Q191 72 179 93Q163 116 200 94C224 75 189 83 191 101Q194 115 228 83Q217 104 230 103L247 94"/>

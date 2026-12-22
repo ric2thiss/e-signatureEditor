@@ -149,8 +149,29 @@ await p.fill('#level','90')
 await p.waitForSelector('#result')
 await p.setViewportSize({width:375,height:800})
 assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=375))
+await p.waitForFunction(()=>document.querySelector("#result").naturalWidth>600)
+const signature=await p.getAttribute('#result','src')
+await p.click('#theme')
+assert.ok(await p.$eval('#appearance',el=>el.scrollWidth<=el.clientWidth))
+await p.click('[data-mode=dark]')
+await p.click('[data-color="#08786b"]')
+assert.equal(await p.getAttribute('html','data-theme'),'dark')
+await p.fill('#custom','#ffc812')
+assert.ok(await p.getAttribute('#result','src')===signature)
+await p.reload()
+await p.click('#theme')
+assert.equal(await p.inputValue('#custom'),'#ffc812')
+assert.equal(await p.getAttribute('html','data-theme'),'dark')
+await p.click('#mono')
+await p.click('[data-mode=light]')
+assert.equal(await p.$eval('.choose',el=>getComputedStyle(el).backgroundColor),'rgb(24, 24, 24)')
+await p.click('[data-mode=system]')
+await p.emulateMedia({colorScheme:'dark'})
+await p.waitForSelector('html[data-theme=dark]')
 console.log('Passed')
 }finally{await browser.close();server.httpServer.close()}
+
+
 
 
 

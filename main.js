@@ -1,6 +1,7 @@
-import {createIcons,PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbulb,Bookmark,Download,ScanLine,Layers,FolderOpen,Trash2,Eraser,Undo2,Hand,Pencil} from 'lucide'
+import './theme.js'
+import {createIcons,PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbulb,Bookmark,Download,ScanLine,Layers,FolderOpen,Trash2,Eraser,Undo2,Hand,Pencil,Palette,Sun,Moon,Monitor} from 'lucide'
 import {prepare,extract} from './extract.js'
-const icons={PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbulb,Bookmark,Download,ScanLine,Layers,FolderOpen,Trash2,Eraser,Undo2,Hand,Pencil}
+const icons={PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbulb,Bookmark,Download,ScanLine,Layers,FolderOpen,Trash2,Eraser,Undo2,Hand,Pencil,Palette,Sun,Moon,Monitor}
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 $('help').onclick=()=>dialog.showModal()
@@ -163,13 +164,13 @@ function paint(){
  ctx.drawImage(original,0,0)
  if(!box)return
  const [x,y,w,h]=box
- ctx.fillStyle='rgba(18,14,42,.55)'
+ ctx.fillStyle='rgba(0,0,0,.55)'
  ctx.beginPath()
  ctx.rect(0,0,canvas.width,canvas.height)
  ctx.rect(x,y,w,h)
  ctx.fill('evenodd')
  ctx.lineWidth=2*canvas.width/canvas.clientWidth
- ctx.strokeStyle='#6549e4'
+ ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--crop')
  ctx.strokeRect(x,y,w,h)
 }
 $('crop').onclick=()=>{
