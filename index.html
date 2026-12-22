@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inkkeep • Signature Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="row"><strong><b><i data-lucide="pen-tool"></i></b>Inkkeep</strong><span class="privacy"><i data-lucide="shield-check"></i>Stored on this device</span><button id="help"><i data-lucide="circle-help"></i>How it works</button></div></header>
+<main>
+<h1>Signature studio</h1>
+<p>Turn your handwritten signature into a reusable, transparent PNG.</p>
+<section>
+<div id="upload">
+<div id="drop"><b><i data-lucide="cloud-upload"></i></b><h2>Upload your signature</h2><p>Drag and drop an image here</p><button class="primary choose"><i data-lucide="image-plus"></i>Choose image</button><small>JPG, PNG or WebP · Up to 20 MB</small></div>
+<div class="tip"><i data-lucide="lightbulb"></i>Use dark ink on plain white paper for best results.</div>
+</div>
+<div id="controls" hidden>
+<div class="row"><h2>Refine signature</h2><button id="reset">Start over</button></div>
+<label class="cleanup"><input type="checkbox" id="auto" checked> Auto-remove stray lines</label><button id="crop" style="margin-top:16px;width:100%">Crop original photo</button><div id="extraction"><label for="level">Ink sensitivity</label><input id="level" type="range" value="50">
+<div class="row"><small>Less noise</small><small>More detail</small></div>
+<label for="color">Ink color</label><select id="color"><option value="original">Original ink</option><option value="black">Black</option><option value="blue">Blue</option></select></div><p id="editNote" hidden>Crop or erase marks from the saved PNG. Save a copy to keep both versions.</p>
+<label for="name">Signature name</label><input id="name" maxlength="55">
+<div class="actions"><button id="save" class="primary"><i data-lucide="bookmark"></i>Save signature</button><button id="copy" hidden>Save a copy</button><button id="download"><i data-lucide="download"></i>PNG</button></div>
+</div>
+<div class="preview"><div class="row"><h3><i data-lucide="scan-line"></i>Signature preview</h3><span id="badge">Example</span></div>
+<div id="paper">
+<svg id="sample" viewBox="0 0 410 190" fill="none" stroke="#211e31" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" role="img" aria-label="Sample handwriting">
+<g transform="rotate(-7 205 95)">
+<path d="M39 72C49 39 160 12 145 40C129 68 40 191 21 146C10 114 134 88 174 77M43 50Q100 41 185 37" stroke-width="2.4"/>
+<path d="M142 37C123 63 65 151 33 155M125 88C115 78 93 111 106 108Q113 107 128 90Q109 121 143 93L152 84L138 106Q174 71 164 91L155 105Q191 72 179 93Q163 116 200 94C224 75 189 83 191 101Q194 115 228 83Q217 104 230 103L247 94"/>
+<path d="M277 70C339 17 276 14 251 57C240 79 284 70 285 72C286 76 209 99 229 118C255 140 358 53 341 40C330 32 272 129 312 102C335 88 377 35 362 42C350 48 300 128 351 89Q327 119 382 83Q361 113 398 93M355 77L359 73"/>
+<path stroke-width="2.1" d="M70 138Q170 108 376 116Q207 119 148 139"/>
+</g></svg>
+<img hidden id="result" alt="Extracted signature"><span id="busy" role="status"></span>
+</div><button hidden id="erase"><i data-lucide="eraser"></i>Erase marks</button><div class="caption"><i data-lucide="layers"></i>Transparent background</div>
+</div>
+</section>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<p id="error" role="alert"></p>
+<h2 class="library">Saved signatures <span id="count">0</span></h2>
+<div id="empty"><b><i data-lucide="folder-open"></i></b><div><h3>No saved signatures yet</h3><p>Save a signature to download it again anytime.</p></div></div>
+<div id="cards"></div>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>How it works</h2><p>1. Sign on blank paper and photograph it in even light. Keep other writing out of the photo.</p><p>2. Inkkeep removes the paper and separate lines automatically. Turn off auto-removal if a stroke disappears, or crop the original photo to refine the result. Adjust sensitivity if you see stray marks or faint strokes.</p><p>3. Download the PNG and insert it as an image in your PDF editor.</p><p>Saved signatures stay in this browser profile on this site. Clearing site data removes them. Keep a private backup and avoid shared devices.</p></dialog>
+<dialog id="cropDialog">
+<h2>Crop original photo</h2>
+<p>Drag a box around just your signature to exclude lines and shadows.</p>
+<canvas id="cropCanvas" aria-label="Drag to select signature"></canvas>
+<div class="actions"><button class="primary" id="applyCrop" disabled>Apply crop</button><button id="full">Use full image</button><button id="cancel">Cancel</button></div>
+</dialog>
+<dialog id="eraserDialog" aria-labelledby="eraserTitle">
+<h2 id="eraserTitle">Erase marks</h2>
+<p>Zoom in for finer strokes. Select Pan to move the image, then Erase to resume.</p>
+<div class="zoomTools">
+<div><button id="drawMode" aria-pressed="true"><i data-lucide="eraser"></i>Erase</button><button id="panMode" aria-pressed="false"><i data-lucide="hand"></i>Pan</button></div>
+<div><button id="zoomOut" aria-label="Zoom out">−</button><output id="zoomValue" aria-live="polite">100%</output><button id="zoomIn" aria-label="Zoom in">+</button><button id="fit">Fit</button></div>
+</div>
+<div id="surface"><canvas id="editInk"></canvas><div id="brushRing" hidden></div></div>
+<div class="row tools"><label for="brush">Brush size</label><input id="brush" type="range" min="2" max="80" value="18"><output id="size">18 px</output></div>
+<div class="actions"><button id="undo"><i data-lucide="undo-2"></i>Undo</button><button id="restore">Restore all</button><button id="discard">Cancel</button><button class="primary" id="applyErase">Apply edits</button></div>
+</dialog>
+<script type="module" src="/main.js"></script></body></html>
+
+
+
+
