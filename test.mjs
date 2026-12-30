@@ -10,6 +10,15 @@ p.on('pageerror',console.error)
 await p.goto(server.resolvedUrls.local[0])
 await p.evaluate(()=>document.fonts.ready)
 await p.screenshot({path:'preview.png'})
+await p.emulateMedia({colorScheme:'dark'})
+assert.equal(await p.getAttribute('html','data-theme'),'light')
+await p.emulateMedia({colorScheme:'light'})
+await p.setInputFiles('#file',{name:'broken.png',mimeType:'image/png',buffer:Buffer.from('bad')})
+await p.waitForSelector('#error:not(:empty)')
+await p.waitForSelector('#appLoader',{state:'hidden'})
+assert.equal(await p.locator('#busy.loading').count(),0)
+assert.equal(await p.textContent('#busy'),'')
+assert.ok(await p.isVisible('#sample'))
 async function upload(shade){
  const data=await p.evaluate(shade=>{
  const c=document.createElement('canvas');c.width=1000;c.height=500
@@ -163,6 +172,12 @@ await p.click('#theme')
 assert.equal(await p.inputValue('#custom'),'#ffc812')
 assert.equal(await p.getAttribute('html','data-theme'),'dark')
 await p.click('#mono')
+await p.reload()
+assert.equal(await p.getAttribute('#mono','aria-pressed'),'true')
+for(const selector of ['header','section','#empty','dialog','#drop']){
+ assert.equal(await p.$eval(selector,el=>getComputedStyle(el).backgroundColor),'rgb(28, 28, 28)')
+}
+await p.click('#theme')
 await p.click('[data-mode=light]')
 assert.equal(await p.$eval('.choose',el=>getComputedStyle(el).backgroundColor),'rgb(24, 24, 24)')
 await p.click('[data-mode=system]')

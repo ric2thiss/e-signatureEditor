@@ -32,7 +32,6 @@ function render(){
  $('result').hidden=!url
  if(url)$('result').src=url
  $('busy').textContent=url?'':'No ink detected. Increase sensitivity.'
- $('busy').classList.remove('loading')
  $('download').disabled=!url
  $('save').disabled=!url||!db
  $('save').lastChild.textContent=editing?'Save changes':'Save signature'
@@ -59,7 +58,7 @@ $('reset').onclick=()=>{
 async function load(file){
  if(!file)return
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024**2)return warn('Choose a JPG, PNG or WebP file up to 20 MB.')
- warn('');$('busy').textContent='Extracting ink…';$('busy').classList.add('loading');$('sample').toggleAttribute('hidden',true)
+ warn('');$('busy').textContent='Extracting ink…';$('appLoader').classList.add('show');$('sample').toggleAttribute('hidden',true)
  try{
   const img=await createImageBitmap(file)
   const scale=Math.min(1,3000/Math.max(img.width,img.height))
@@ -73,6 +72,8 @@ async function load(file){
   mode(true);render()
  }catch{
   $('reset').click();warn('Could not process this image. Try a smaller, cropped photo.')
+ }finally{
+  $('appLoader').classList.remove('show')
  }
 }
 document.querySelector('.choose').onclick=()=>$('file').click()

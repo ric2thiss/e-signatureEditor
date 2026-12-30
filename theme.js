@@ -4,13 +4,12 @@ const custom=document.getElementById('custom')
 const mono=document.getElementById('mono')
 const modes=document.querySelectorAll('[data-mode]')
 const swatches=[]
-// Aqua Splash (PANTONE 14-4812), Pantone's 2027 Color of the Year.
-// Keep the default calm and bright, while still allowing saved preferences to win.
-let mode='system',accent='#70d6d1'
+// Reference-inspired cobalt blue default. Saved preferences still win.
+let mode='light',accent='#2f5bea'
 try{
  const saved=JSON.parse(localStorage.getItem('ricink-theme'))
  if(['system','light','dark'].includes(saved?.mode))mode=saved.mode
- if(/^#[0-9a-f]{6}$/i.test(saved?.accent))accent=saved.accent
+ if(saved?.accent===''||/^#[0-9a-f]{6}$/i.test(saved?.accent))accent=saved.accent
 }catch{ /* Storage may be unavailable in private browsing. */ }
 
 function luminance(rgb){
@@ -48,7 +47,7 @@ function save(){
  try{localStorage.setItem('ricink-theme',JSON.stringify({mode,accent}))}catch{}
 }
 for(const b of modes)b.onclick=()=>{mode=b.dataset.mode;save()}
-for(const [label,color] of Object.entries({Aqua:'#70d6d1',Blue:'#2264ce',Teal:'#08786b',Green:'#508332',Amber:'#eba928',Red:'#c34236'})){
+for(const [label,color] of Object.entries({Cobalt:'#2f5bea',Aqua:'#70d6d1',Teal:'#08786b',Green:'#508332',Amber:'#eba928',Red:'#c34236'})){
  const b=document.createElement('button')
  b.title=label
  b.setAttribute('aria-label',label)
