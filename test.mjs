@@ -10,9 +10,9 @@ const errors=[]
 p.on('pageerror',error=>errors.push(error.message))
 async function checkStartup(){
  await p.waitForSelector('#appLoader.startup')
- const wave=p.locator('.loaderWave')
- const before=await wave.evaluate(el=>getComputedStyle(el).transform)
- await p.waitForFunction(value=>getComputedStyle(document.querySelector('.loaderWave')).transform!==value,before,{timeout:900})
+ const flourish=p.locator('.inkLogo path').last()
+ assert.ok(await flourish.evaluate(el=>parseFloat(getComputedStyle(el).strokeDashoffset)>0))
+ await p.waitForFunction(()=>[...document.querySelectorAll('.startup .inkLogo path')].filter(el=>parseFloat(getComputedStyle(el).strokeDashoffset)===0).length===7)
  await p.waitForSelector('#appLoader',{state:'hidden'})
 }
 await p.goto(server.resolvedUrls.local[0])
