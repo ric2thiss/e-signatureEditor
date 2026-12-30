@@ -1,7 +1,7 @@
 @import '@fontsource-variable/dm-sans';
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--text);font:15px 'DM Sans Variable',sans-serif}
-header{background:var(--panel);border-bottom:1px solid var(--line)}
+body{margin:0;background:radial-gradient(circle at 8% 0%,color-mix(in srgb,var(--accent) 10%,var(--page)),transparent 34%),var(--page);color:var(--text);font:15px 'DM Sans Variable',sans-serif}
+header{background:color-mix(in srgb,var(--panel) 88%,var(--accent));border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 header>div,main{width:min(1060px,92%);margin:auto}
 header>div{height:78px;gap:24px}
 .row,strong,b,button,.privacy,.caption,.tip,h3,.actions,.library,#empty{display:flex;align-items:center;gap:9px}
@@ -27,11 +27,12 @@ h1{font-size:clamp(32px,4vw,40px);letter-spacing:-1.8px;line-height:1.2}
 p{margin-top:7px;line-height:1.5}
 main>p{font-size:17px}
 section,#empty,article,dialog{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 14px #00000005}
-section{display:grid;grid-template-columns:46% 54%;margin-top:29px}
+section{display:grid;grid-template-columns:46% 54%;margin-top:29px;overflow:hidden;box-shadow:0 16px 40px color-mix(in srgb,var(--accent) 9%,transparent)}
 #upload,#controls,.preview{padding:28px;min-width:0}
 #upload,.preview,#drop,#paper{display:flex;flex-direction:column}
 #drop,#paper{justify-content:center;align-items:center;border-radius:14px;flex:1}
-#drop{text-align:center;border:2px dashed var(--dash);background:var(--page);padding:34px 8px}
+#drop{text-align:center;border:2px dashed var(--dash);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 7%,var(--page)),var(--page));padding:34px 8px;transition:transform .25s ease,background .25s ease}
+#drop:hover,#drop.over{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 12%,var(--page))}
 #drop b{width:62px;height:62px;border-radius:19px;margin-bottom:18px}
 #drop svg.lucide:first-child:is(b *){width:31px;height:31px}
 h2{font-size:22px;letter-spacing:-.7px}
@@ -90,7 +91,14 @@ article .row{gap:6px}article button{padding:9px}article .row button:first-of-typ
 :root{color-scheme:light;--page:#f7f7f7;--panel:#fff;--text:#181818;--muted:#626262;--line:#e4e4e4;--border:#cecece;--error:#a52121;--accent:var(--text);--link:var(--text);--on:var(--panel);--crop:#151515;--soft:color-mix(in srgb,var(--link) 8%,var(--panel));--dash:color-mix(in srgb,var(--link) 32%,var(--panel))}
 :root[data-theme=dark]{color-scheme:dark;--page:#101010;--panel:#1c1c1c;--text:#f4f4f4;--muted:#b9b9b9;--line:#343434;--border:#494949;--error:#ffaaaa}
 [data-theme=dark] :is(#paper,#surface,article img){background:repeating-conic-gradient(#ccc 0 25%,#ddd 0 50%) 0/24px 24px}
-#busy{color:#181818}
+#busy{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--link);font-weight:600;z-index:2}
+#busy.loading{font-size:0;background:color-mix(in srgb,var(--panel) 28%,transparent)}
+#busy.loading::before,#busy.loading::after{content:"";position:absolute;width:130%;height:42%;left:-15%;bottom:22%;border-radius:48% 52% 0 0 / 100% 100% 0 0;background:color-mix(in srgb,var(--accent) 76%,white);opacity:.7;animation:sea-wave 2.8s ease-in-out infinite;transform:translateX(-6%) rotate(-2deg)}
+#busy.loading::after{bottom:14%;opacity:.34;animation-delay:-1.3s;animation-duration:3.7s;background:color-mix(in srgb,var(--accent) 55%,white);transform:translateX(8%) rotate(2deg)}
+#busy.loading{isolation:isolate}
+#busy.loading::before{z-index:-1}
+@keyframes sea-wave{0%,100%{border-radius:48% 52% 0 0 / 100% 100% 0 0;transform:translateX(-8%) rotate(-2deg) scaleY(.9)}50%{border-radius:55% 45% 0 0 / 100% 100% 0 0;transform:translateX(8%) rotate(2deg) scaleY(1.12)}}
+@media(prefers-reduced-motion:reduce){#busy.loading::before,#busy.loading::after,#drop{animation:none;transition:none}}
 :focus-visible{outline:2px solid var(--link);outline-offset:3px}
 #appearance{position:absolute;inset:68px max(4%,calc((100% - 1060px)/2)) auto auto;margin:0;width:min(346px,92vw);padding:20px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px #0002}
 .modes{display:flex;gap:4px;background:var(--page);padding:4px;border-radius:12px;margin:12px 0 20px}
