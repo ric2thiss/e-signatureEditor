@@ -3,6 +3,12 @@ import {createIcons,PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbu
 import {prepare,extract} from './extract.js'
 const icons={PenTool,ShieldCheck,CircleHelp,CloudUpload,ImagePlus,Lightbulb,Bookmark,Download,ScanLine,Layers,FolderOpen,Trash2,Eraser,Undo2,Hand,Pencil,Palette,Sun,Moon,Monitor}
 const $=id=>document.getElementById(id)
+// Keep startup independent of any image extraction already in progress.
+function finishStartup(){
+ $('appLoader').classList.remove('startup')
+}
+setTimeout(finishStartup,matchMedia('(prefers-reduced-motion: reduce)').matches?200:1200)
+document.addEventListener('keydown',finishStartup,{once:true})
 const dialog=document.querySelector('dialog')
 $('help').onclick=()=>dialog.showModal()
 $('close').onclick=()=>dialog.close()

@@ -1,7 +1,9 @@
 @import '@fontsource-variable/dm-sans';
 *{box-sizing:border-box} [hidden]{display:none!important}
 #appLoader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#2f5bea;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
-#appLoader.show{opacity:1;visibility:visible;pointer-events:auto}
+#appLoader:is(.startup,.show){opacity:1;visibility:visible;pointer-events:auto}
+#appLoader.startup .loaderWave{animation-duration:2.2s}
+#appLoader:not(.startup,.show) .loaderWave,#appLoader:not(.startup,.show) .loaderWave::after{animation-play-state:paused}
 #appLoader strong{position:relative;z-index:2;margin:0;color:#fff;font-size:44px;letter-spacing:-2px}
 .loaderWave{position:absolute;width:150%;height:72%;left:-25%;bottom:-25%;border-radius:50% 50% 0 0 / 38% 38% 0 0;background:#5c8af0;animation:loader-wave 3.2s ease-in-out infinite}
 .loaderWave::after{content:"";position:absolute;inset:8% 0 0;background:#5c8af0;border-radius:50% 50% 0 0 / 38% 38% 0 0;opacity:.28;transform:translateX(-8%) scale(1.04);animation:loader-wave 4.2s ease-in-out -1.2s infinite reverse}

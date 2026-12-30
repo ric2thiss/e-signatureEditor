@@ -6,8 +6,19 @@ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedg
 try{
 const p=await browser.newPage({viewport:{width:1280,height:900}})
 p.setDefaultTimeout(4000)
-p.on('pageerror',console.error)
+const errors=[]
+p.on('pageerror',error=>errors.push(error.message))
+async function checkStartup(){
+ await p.waitForSelector('#appLoader.startup')
+ const wave=p.locator('.loaderWave')
+ const before=await wave.evaluate(el=>getComputedStyle(el).transform)
+ await p.waitForFunction(value=>getComputedStyle(document.querySelector('.loaderWave')).transform!==value,before,{timeout:900})
+ await p.waitForSelector('#appLoader',{state:'hidden'})
+}
 await p.goto(server.resolvedUrls.local[0])
+await checkStartup()
+await p.reload()
+await checkStartup()
 await p.evaluate(()=>document.fonts.ready)
 await p.screenshot({path:'preview.png'})
 await p.emulateMedia({colorScheme:'dark'})
@@ -183,6 +194,7 @@ assert.equal(await p.$eval('.choose',el=>getComputedStyle(el).backgroundColor),'
 await p.click('[data-mode=system]')
 await p.emulateMedia({colorScheme:'dark'})
 await p.waitForSelector('html[data-theme=dark]')
+assert.deepEqual(errors,[])
 console.log('Passed')
 }finally{await browser.close();server.httpServer.close()}
 
