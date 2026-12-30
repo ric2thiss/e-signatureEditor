@@ -15,7 +15,14 @@
  </g>
 </svg>
 </div>
-<header><div class="row"><strong><b><i data-lucide="pen-tool"></i></b>RicInk</strong><span class="privacy"><i data-lucide="shield-check"></i>Stored on this device</span><button id="theme" popovertarget="appearance"><i data-lucide="palette"></i>Theme</button><button id="help" aria-label="How it works"><i data-lucide="circle-help"></i><span>How it works</span></button></div></header>
+<link rel="stylesheet" href="/apps.css">
+<header><div class="row"><strong><b><i data-lucide="pen-tool"></i></b>RicInk</strong><span class="privacy"><i data-lucide="shield-check"></i>Stored on this device</span><button class="suiteButton" popovertarget="suiteApps" aria-label="Apps" title="Apps"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><span>Apps</span></button>
+<nav class="suiteLinks" id="suiteApps" popover="auto" aria-label="Apps">
+<a href="https://camscanner-project.vercel.app/" target="_blank" rel="noopener noreferrer">WaveScan<small>Scan documents ↗</small></a>
+<a href="https://editmypdf-ric.vercel.app/" target="_blank" rel="noopener noreferrer">Paperik<small>Edit PDFs ↗</small></a>
+<a href="https://editmyphoto-ric.vercel.app/" target="_blank" rel="noopener noreferrer">Ricreates<small>Edit photos ↗</small></a>
+<div aria-current="page">RicInk<small>Current app</small></div>
+</nav><button id="theme" popovertarget="appearance"><i data-lucide="palette"></i>Theme</button><button id="help" aria-label="How it works"><i data-lucide="circle-help"></i><span>How it works</span></button></div></header>
 <aside id="appearance" popover aria-label="Appearance">
 <h3>Appearance</h3>
 <div class="modes"><button data-mode="light"><i data-lucide="sun"></i>Light</button><button data-mode="dark"><i data-lucide="moon"></i>Dark</button><button data-mode="system"><i data-lucide="monitor"></i>System</button></div>
