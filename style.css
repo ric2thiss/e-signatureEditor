@@ -4,7 +4,12 @@
 #appLoader:is(.startup,.show){opacity:1;visibility:visible;pointer-events:auto}
 .inkLogo{width:min(78vw,440px);max-height:70vh}
 @media(prefers-reduced-motion:no-preference){
- #appLoader:is(.startup,.show) path{animation:write-ink var(--time,210ms) ease-out var(--start,0ms) both}
+ #appLoader:is(.startup,.show) path{animation:write-ink var(--time) var(--pace,cubic-bezier(.32,.12,.54,.95)) var(--start) both}
+ /* Ease through the loops, keeping the joined I and n in motion. */
+ .inkLogo path:first-child{--pace:linear(0,.06 12%,.45 39%,.58 56%,.64 66%,.92 89%,1)}
+ .inkLogo path:nth-child(5){--pace:linear(0,.29 26%,.33 36%,.72 65%,.77 76%,1)}
+ .inkLogo path:nth-child(6){--pace:linear(0,.26 25%,.52 43%,.55 52%,.81 78%,.85 85%,1)}
+ .inkLogo path:last-child{--pace:linear(0,.06 11%,.58 46%,.615 55%,.9 81%,1)}
  @keyframes write-ink{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 }
 body{margin:0;background:linear-gradient(180deg,#f4f7ff 0%,#eef3ff 55%,#f8faff 100%);color:var(--text);font:15px 'DM Sans Variable',sans-serif}

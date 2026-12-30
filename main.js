@@ -7,7 +7,11 @@ const $=id=>document.getElementById(id)
 function finishStartup(){
  $('appLoader').classList.remove('startup')
 }
-setTimeout(finishStartup,matchMedia('(prefers-reduced-motion: reduce)').matches?200:1200)
+// Leave the finished signature visible briefly after the underline.
+const inkDuration=Math.max(0,...$('appLoader').getAnimations({subtree:true})
+ .filter(animation=>animation.animationName==='write-ink')
+ .map(animation=>animation.effect.getComputedTiming().endTime))
+setTimeout(finishStartup,inkDuration+200)
 document.addEventListener('keydown',finishStartup,{once:true})
 const dialog=document.querySelector('dialog')
 $('help').onclick=()=>dialog.showModal()
